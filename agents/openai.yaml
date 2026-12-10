@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Orchestration"
+  short_description: "主控协调编排手册：大项拆解、契约冻结、隔离执行、独立盲审裁决与并行集成收口。"
+  default_prompt: "使用 $task-orchestration 将本次需求拆解为可验证的子项契约，并按执行、确定性验证与独立盲审闭环推进。"
