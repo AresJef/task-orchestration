@@ -1,15 +1,15 @@
 # task-orchestration
 
-当前发行：[v1.0.0](https://github.com/AresJef/task-orchestration/releases/tag/v1.0.0)。安装后可从 `SKILL.md` 文件头的 `metadata.version` 查询发行版本。
+当前发行：[v1.1.0](https://github.com/AresJef/task-orchestration/releases/tag/v1.1.0)。安装后可从 `SKILL.md` 文件头的 `metadata.version` 查询发行版本。
 
-面向多 Agent 项目主控协调者（Coordinator / Bot）的通用任务编排操作手册。适用于大项到子项的任务拆解、契约与可改文件白名单冻结、争用独占资源时的两段式并行排锁、独立工作树执行与确定性门禁、R1/R2+ 独立只读盲审裁决、并行集成收口，以及预算受限或卡点超时恢复。
+面向多 Agent 项目主控协调者（Coordinator / Bot）的通用任务编排操作手册。适用于大项到子项的任务拆解、契约与可改文件白名单冻结、争用独占资源时的两段式并行排锁、独立工作树执行与确定性门禁、R1/R2+ 独立只读盲审裁决、并行集成收口、预算受限或卡点超时恢复，以及维护者显式点名的里程碑/定向双盲深审。
 
 ## Base 与 Overlay 协作方式
 
 本 Skill 仅沉淀跨项目通用的**公共基线层（Base）**；各宿主项目通过自己的 `SOUL.md`、`AGENTS.md` 或项目规则文件定义**项目特化层（Overlay）**：
 
-- **本 Skill（Base）负责**：模式判定、拆解与派单五件套、结构化回执契约、盲审防锚定、Blocking 准入三问、防暗中降标 5 项守卫、Reconcile 四级裁决与超时恢复流程。
-- **宿主项目规则（Overlay）负责**：具体模型分流参数、`L1/L2` 风险资产范围、语言工具链与确定性门禁命令、仓库路径和人工审批闸门。
+- **本 Skill（Base）负责**：模式判定、拆解与派单五件套、结构化回执契约、盲审防锚定、Blocking 准入三问、防暗中降标 5 项守卫、Reconcile 四级裁决、超时恢复流程与显式里程碑双盲深审。
+- **宿主项目规则（Overlay）负责**：具体模型分流参数（含 R1/R2+ 与里程碑双盲深审默认配置）、`L1/L2` 风险资产范围、语言工具链与确定性门禁命令、仓库路径和人工审批闸门。
 
 这样同一套编排规范可被多个语言与项目共享，无需在 Skill 内硬编码模型版本或项目私有路径。
 
@@ -26,13 +26,15 @@ task-orchestration/
 └── references/
     ├── task-breakdown.md
     ├── review-and-arbitration.md
-    └── budget-and-recovery.md
+    ├── budget-and-recovery.md
+    └── milestone-dual-audit.md
 ```
 
 - [SKILL.md](SKILL.md)：极简入口、模式判定、按需路由表与上下文投喂铁律。
-- [references/task-breakdown.md](references/task-breakdown.md)：目标三分类、DAG 切片、阶段 A/B 独占锁排锁、多疑难项先只读诊断后改码、大项/子项五件套模板、结构化回执契约与大项总装门。
+- [references/task-breakdown.md](references/task-breakdown.md)：目标三分类、DAG 切片、阶段 A/B 独占锁排锁、多疑难项先只读诊断后改码、大项/子项五件套模板（含原始需求锚点与中途变更同步底线）、结构化回执契约与大项总装门。
 - [references/review-and-arbitration.md](references/review-and-arbitration.md)：只读隔离、防锚定与 R2+ 背景包、Blocking 准入三问、防暗中降标 5 项守卫、性能回执 SHA-256 独立复算与最小静默抽验、Prompt 强制透传与 Reconcile 四级裁决。
 - [references/budget-and-recovery.md](references/budget-and-recovery.md)：条件读取——预算守恒口径、超时六问自查、同候选证据归属与按影响复用、恢复点五要素。
+- [references/milestone-dual-audit.md](references/milestone-dual-audit.md)：显式条件读取（严禁自主触发）——支持全局大项与定向深审，双独立只读审核 Agent（推荐跨模型家族，兼容同家族双实例）同卷盲审、三来源原指标冻结、两阶段深读与覆盖盲区声明、六板块全量过目拍板（含分歧三方建议），拍板后修补交回常规主线。
 - [agents/openai.yaml](agents/openai.yaml)：可选的 OpenAI 界面元数据，流程不依赖它。
 
 ## 安装与使用
@@ -40,7 +42,7 @@ task-orchestration/
 在支持从 GitHub 安装 Skill 的宿主中，可交给安装器以下请求（仓库根目录即 Skill 根路径 `.`，请连同 `references/` 完整安装）：
 
 ```text
-请从 https://github.com/AresJef/task-orchestration 安装 task-orchestration，仓库根路径是 .，固定到 v1.0.0。
+请从 https://github.com/AresJef/task-orchestration 安装 task-orchestration，仓库根路径是 .，固定到 v1.1.0。
 ```
 
 也可直接将本目录作为协调者私有 Skill 放置到对应 Agent/Bot 的 `skills/task-orchestration/`，与各项目的 `SOUL.md` / `AGENTS.md` 配合使用；按当前编排阶段只读取对应的 1 份 `references/` 文件，勿一次全量加载。
@@ -53,6 +55,10 @@ task-orchestration/
 
 ```text
 使用 $task-orchestration 走纯只读豁免，先做只读差距诊断与根因筛查，不改代码，交回结构化结论与原件路径。
+```
+
+```text
+使用 $task-orchestration 的 milestone-dual-audit，对本次已收口大项执行里程碑双盲深审，完成需求倒查与六板块汇总后交我拍板。
 ```
 
 ## 权限与验证边界
