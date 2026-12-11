@@ -2,6 +2,24 @@
 
 Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.version 随安装保留相同版本；执行规则以 SKILL.md 和 references 为准。
 
+## 2.0.0 — 2026-12-11
+
+### 破坏性目录结构变更（多 Skill 同仓布局）
+
+- 对齐多 Skill 仓库标准，将仓库根目录重构为 `skills/` 下的两个同版独立 Skill（共用仓库、版本号与 Release）：
+  - `skills/task-orchestration/`（含 `SKILL.md`、`agents/openai.yaml` 与 3 份 `references/`）；
+  - `skills/milestone-dual-audit/`（原 `references/milestone-dual-audit.md` 升格为独立可发现 Skill，含 `SKILL.md` 与 `agents/openai.yaml`）。
+- **独立可用与双向衔接**：
+  - 支持直接独立调用 `$milestone-dual-audit`，同时保留 `$task-orchestration` 主线第 6 步显式路由指向同版 `../milestone-dual-audit/SKILL.md`（`$milestone-dual-audit`）；
+  - 将轨道 A 所需的「Blocking 准入三问」与「防暗中降标 5 项守卫」完整内联至 `skills/milestone-dual-audit/SKILL.md`，确保单独安装时 100% 自包含零断链；
+  - 锁紧 `milestone-dual-audit` 的 frontmatter `description`，显式禁止日常代码审查与常规子项 R1/R2+ 审核误激活。
+- 更新 `README.md` 入口表、目录树、多 Skill 安装指引与直接调用示例。
+- **升级提示**：从 `v1.x` 升级的协调者/Bot 私有目录须由单目录安装调整为并排放置 `skills/task-orchestration/` 与 `skills/milestone-dual-audit/`，并将宿主 `SOUL.md` 中旧的 `references/milestone-dual-audit.md` 引用同步更新为 `skills/milestone-dual-audit/SKILL.md`（或 `$milestone-dual-audit`）。
+
+### 验证与边界
+
+- 本轮完成去项目化净化核查、两项 Skill 的 YAML frontmatter 与 `agents/openai.yaml` 解析、全仓 Markdown 相对链接与锚点校验及 `git diff --check` 格式卫生检查；本仓库未配置自动化 CI，不含特定项目运行实测。
+
 ## 1.2.1 — 2026-12-11
 
 ### 修复与增强内容

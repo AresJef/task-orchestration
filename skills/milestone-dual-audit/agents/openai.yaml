@@ -1,0 +1,4 @@
+interface:
+  display_name: "Milestone Dual Audit"
+  short_description: "仅显式点名触发的双轨双盲深审手册：轨道 A 任务验收倒查 / 轨道 B 独立专题全仓体检，六板块正文直出拍板。"
+  default_prompt: "使用 $milestone-dual-audit 对当前目标执行双盲深度审计，先锁定唯一轨道与基线，汇总后在对话正文直出六板块供我拍板。"
