@@ -1,6 +1,6 @@
 # task-orchestration
 
-当前发行：[v1.2.0](https://github.com/AresJef/task-orchestration/releases/tag/v1.2.0)。安装后可从 `SKILL.md` 文件头的 `metadata.version` 查询发行版本。
+当前发行：[v1.2.1](https://github.com/AresJef/task-orchestration/releases/tag/v1.2.1)。安装后可从 `SKILL.md` 文件头的 `metadata.version` 查询发行版本。
 
 面向多 Agent 项目主控协调者（Coordinator / Bot）的通用任务编排操作手册。适用于大项到子项的任务拆解、契约与可改文件白名单冻结、争用独占资源时的两段式并行排锁、独立工作树执行与确定性门禁、R1/R2+ 独立只读盲审裁决、并行集成收口、预算受限或卡点超时恢复，以及维护者显式点名的里程碑、定向或独立专题/全仓双盲深审。
 
@@ -34,7 +34,7 @@ task-orchestration/
 - [references/task-breakdown.md](references/task-breakdown.md)：目标三分类、DAG 切片、阶段 A/B 独占锁排锁、多疑难项先只读诊断后改码、大项/子项五件套模板（含原始需求锚点与中途变更同步底线）、结构化回执契约与大项总装门。
 - [references/review-and-arbitration.md](references/review-and-arbitration.md)：只读隔离、防锚定与 R2+ 背景包、Blocking 准入三问、防暗中降标 5 项守卫、性能回执 SHA-256 独立复算与最小静默抽验、Prompt 强制透传与 Reconcile 四级裁决。
 - [references/budget-and-recovery.md](references/budget-and-recovery.md)：条件读取——预算守恒口径、超时六问自查、同候选证据归属与按影响复用、恢复点五要素。
-- [references/milestone-dual-audit.md](references/milestone-dual-audit.md)：显式条件读取（严禁自主触发）——显式双轨硬切换（轨道 A 任务验收轨：全局大项/定向深审；轨道 B 独立专题轨：无前序任务的冷启动全仓/专题工程体检，严禁混跑），双独立只读审核 Agent（推荐跨模型家族，兼容同家族双实例）同卷盲审、覆盖盲区声明与六板块全量过目拍板（含分歧三方建议），拍板后修补或治理交回常规主线。
+- [references/milestone-dual-audit.md](references/milestone-dual-audit.md)：显式条件读取（严禁自主触发）——显式双轨硬切换（轨道 A 任务验收轨：全局大项/定向深审；轨道 B 独立专题轨：无前序任务的冷启动全仓/专题工程体检，严禁混跑），双独立只读审核 Agent（推荐跨模型家族，兼容同家族双实例）同卷盲审、覆盖盲区声明与六板块对话正文直出拍板（严禁仅折叠进 Artifact/附件，含分歧三方建议与台账附件同步底线），拍板后修补或治理交回常规主线。
 - [agents/openai.yaml](agents/openai.yaml)：可选的 OpenAI 界面元数据，流程不依赖它。
 
 ## 安装与使用
@@ -42,7 +42,7 @@ task-orchestration/
 在支持从 GitHub 安装 Skill 的宿主中，可交给安装器以下请求（仓库根目录即 Skill 根路径 `.`，请连同 `references/` 完整安装）：
 
 ```text
-请从 https://github.com/AresJef/task-orchestration 安装 task-orchestration，仓库根路径是 .，固定到 v1.2.0。
+请从 https://github.com/AresJef/task-orchestration 安装 task-orchestration，仓库根路径是 .，固定到 v1.2.1。
 ```
 
 也可直接将本目录作为协调者私有 Skill 放置到对应 Agent/Bot 的 `skills/task-orchestration/`，与各项目的 `SOUL.md` / `AGENTS.md` 配合使用；按当前编排阶段只读取对应的 1 份 `references/` 文件，勿一次全量加载。
