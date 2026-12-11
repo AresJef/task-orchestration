@@ -1,6 +1,6 @@
 # task-orchestration
 
-当前发行：[v2.1.0](https://github.com/AresJef/task-orchestration/releases/tag/v2.1.0)。两个 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
+当前发行：[v2.1.1](https://github.com/AresJef/task-orchestration/releases/tag/v2.1.1)。两个 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
 
 面向多 Agent 项目主控协调者（Coordinator / Bot）的通用任务编排与双盲深审 Skill 套件。提供两个可按任务独立或联动调用的 AI Agent Skill：常规拆解、派工、盲审裁决与收口走主入口 `task-orchestration`；维护者显式点名大项里程碑终审、定向环节深审或无前序任务的独立专题/全仓双盲体检时，既可由主入口按需转入，也可直接独立调用 `milestone-dual-audit`。
 
@@ -47,7 +47,7 @@ task-orchestration/
   - [references/task-breakdown.md](skills/task-orchestration/references/task-breakdown.md)：目标三分类、并行/单线执行形态先定后拆、DAG 切片、阶段 A/B 独占锁排锁、多疑难项先只读诊断后改码、大项/子项五件套模板（含原始需求锚点与中途变更同步底线）、结构化回执契约、强制先确认拆解单（含一键切换执行形态与执行前干净主会话切换）与大项总装门。
   - [references/review-and-arbitration.md](skills/task-orchestration/references/review-and-arbitration.md)：只读隔离、防锚定与 R2+ 背景包、Blocking 准入三问、防暗中降标 5 项守卫、性能回执 SHA-256 独立复算与最小静默抽验、Prompt 强制透传与 Reconcile 四级裁决。
   - [references/budget-and-recovery.md](skills/task-orchestration/references/budget-and-recovery.md)：条件读取——预算守恒口径、超时六问自查、同候选证据归属与按影响复用、恢复点五要素。
-- [skills/milestone-dual-audit/SKILL.md](skills/milestone-dual-audit/SKILL.md)：独立显式触发 Skill（严禁自主触发）——显式双轨硬切换（轨道 A 任务验收轨：全局大项/定向深审；轨道 B 独立专题轨：无前序任务的冷启动全仓/专题工程体检，严禁混跑），双独立只读审核 Agent（推荐跨模型家族，兼容同家族双实例）同卷盲审、完整自包含准入标尺、覆盖盲区声明与六板块对话正文直出拍板（严禁仅折叠进 Artifact/附件，含分歧三方建议、台账附件同步底线与“是否开启新一轮 + 并行/单线”合问）；审计拍板仅定案“修什么”，开启新一轮时严格切回 `$task-orchestration` 步骤 1 先确认拆解单再开工。
+- [skills/milestone-dual-audit/SKILL.md](skills/milestone-dual-audit/SKILL.md)：独立显式触发 Skill（严禁自主触发）——显式双轨硬切换（轨道 A 任务验收轨：全局大项/定向深审；轨道 B 独立专题轨：无前序任务的冷启动全仓/专题工程体检，严禁混跑），双独立只读审核 Agent（推荐跨模型家族，兼容同家族双实例）同卷盲审、完整自包含准入标尺、覆盖盲区声明与六板块对话正文直出拍板（严禁仅折叠进 Artifact/附件，含分歧三方建议、板块 5 全量 P2 透明保留加主控逐条三档判断推荐、台账附件同步底线与“是否开启新一轮 + 并行/单线”合问）；审计拍板仅定案“修什么”，开启新一轮时严格切回 `$task-orchestration` 步骤 1 先确认拆解单再开工。
 - `agents/openai.yaml`：可选的 OpenAI 界面元数据，流程不依赖它。
 
 ## 安装与使用
@@ -56,7 +56,7 @@ task-orchestration/
 
 把下面这句话发给 Codex（或其他支持 GitHub Skill 安装的宿主）：
 
-> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的两个 Skill：`task-orchestration` 和 `milestone-dual-audit`。两个都从标签 `v2.1.0` 安装。
+> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的两个 Skill：`task-orchestration` 和 `milestone-dual-audit`。两个都从标签 `v2.1.1` 安装。
 
 如果只需要独立的双盲深度审计能力，也可以只安装 `skills/milestone-dual-audit`。
 
