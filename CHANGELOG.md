@@ -2,6 +2,20 @@
 
 Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.version 随安装保留相同版本；执行规则以 SKILL.md 和 references 为准。
 
+## 2.3.0 — 2026-12-16
+
+### 新增与增强内容
+
+- **复合大项收尾确认门衔接轨道 A 双盲深审与精确清理护栏（宿主无关）**：
+  - `skills/task-orchestration/references/task-breakdown.md`：第 3 节补充审后修补双基线（`B0` + `C1`、防默认远端分叉并开工前核 `HEAD`、热缓存禁代证）与完成定义接力口径；第 4 节补充纯仓外无提交交付替代口径；第 5 节将「切全新干净主会话」泛化为「切全新干净会话」；第 6 节新增复合大项收尾确认门（主干合入前显式提供轨道 A 双盲深审、轻量单点省略、五级单调推荐优先级链、多形态适配、多树独立清理问与跨问冲突零删除防呆、终合前 `B0→C1`［有修补再核 `C1→C2`］逐跳复核）。
+- **`milestone-dual-audit` 纯只读闭环强化与静态卡防呆**：
+  - `skills/milestone-dual-audit/SKILL.md`：触发口径同步校准为「显式点名或在复合大项收尾确认门亲手点选（严禁自主启动）」；强化纯只读边界（禁合主干/改环境/删目标树）；第 3 节补充仓外/非主干交付证据绑定；第 5 节板块 6 保持纯只读 4 选并补动态推荐、跨问冲突暂停与净修订集为零拦截；第 6 节补「先持久化验读再清 `/tmp` 副本」及未合入候选零修订交回宿主常规交付流。
+- **入口元数据与三包版本联动**：同步校准 `skills/task-orchestration/SKILL.md`、`skills/milestone-dual-audit/agents/openai.yaml`、`README.md` 并将同仓三包 `metadata.version` 统一升至 `2.3.0`。
+
+### 验证与边界
+
+- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）、本机 `ruby -ryaml` 严格语法解析及宿主命令词人工复核；本仓库未配置自动化 CI，不含特定项目运行实测。
+
 ## 2.2.1 — 2026-12-16
 
 ### 调整内容
