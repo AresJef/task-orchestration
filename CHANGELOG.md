@@ -2,6 +2,20 @@
 
 Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.version 随安装保留相同版本；执行规则以 SKILL.md 和 references 为准。
 
+## 2.2.1 — 2026-12-16
+
+### 调整内容
+
+- **默认执行形态切至单线串行（完整保留单线 / 并行 / 主控自动选型全部选项与既有确认卡结构）**：
+  - `skills/task-orchestration/references/task-breakdown.md`：第 2.1 节明确复合大项未前置指定时默认采用单线串行（少拆碎、免集成合拢），仅在指定多任务并行或选定主控自动选型且判定低耦合适合并行时走并行切片与独立集成总装；同步更新第 3 节拆解单模板默认字段与第 5 节确认卡文案（保留一键切换并行/单线重拆）；
+  - `skills/solution-dual-planning/SKILL.md`：板块 6 常规拍板单问与红队后终审拍板动作将「单线串行」调至第 1 项并标注直接转实施时默认推荐（保留多任务并行、主控自动选型及原有高风险优先推荐红队条款）；
+  - `skills/milestone-dual-audit/SKILL.md`：板块 6 末尾合问将「立即开启·单线串行」调至第 1 项并标注默认推荐（保留多任务并行、主控自动选型与暂不开新一轮）；
+  - 同步将三个同仓 Skill 的 `metadata.version` 统一升至 `2.2.1` 并更新 `README.md` 发行标签与简述。
+
+### 验证与边界
+
+- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+
 ## 2.2.0 — 2026-12-12
 
 ### 新增与增强内容
