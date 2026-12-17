@@ -1,6 +1,6 @@
 # task-orchestration
 
-当前发行：[v2.3.0](https://github.com/AresJef/task-orchestration/releases/tag/v2.3.0)。三个同仓 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
+当前发行：[v2.3.1](https://github.com/AresJef/task-orchestration/releases/tag/v2.3.1)。三个同仓 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
 
 面向多 Agent 项目主控协调者（Coordinator / Bot）的通用双盲方案规划、任务编排与双盲深审 Skill 套件。提供三个可按阶段独立或联动调用的 AI Agent Skill，覆盖完整研发闭环：开发前期无成稿、需从构想双盲生成并对比多套架构方案时走 `solution-dual-planning`（含可选后置单路独立红队验尸）；常规拆解、派工、盲审裁决与收口走主入口 `task-orchestration`；事后大项里程碑终审、定向环节深审或对既有代码库/已成稿方案做独立专题双盲体检时走 `milestone-dual-audit`。
 
@@ -47,12 +47,12 @@ task-orchestration/
         └── agents/openai.yaml
 ```
 
-- [skills/solution-dual-planning/SKILL.md](skills/solution-dual-planning/SKILL.md)：独立显式触发 Skill（默认显式点名，高复杂度/多路线大项允许主控用 1 句提议获批加载，严禁自主启动；与 `$milestone-dual-audit` 轨道 B 严格互斥）——前置「轻量摸底 + 审题自检 1 轮打包澄清（≤5 题带默认项、硬约束与初始构想物理隔离同等举证、未决硬前提暂停出口）」冻结《设计简报》，双独立只读规划 Agent 同卷并行输出带真实锚点、可选增强单列与事前自驳的方案，主控实证核验反缝合综合并正文直出六板块单问拍板（无死问题，含「暂无可推荐方案」出口与「先持久化验读再清临时副本」收口），并支持可选后置单路独立红队（优先异构，含模式 ①/② 确定性状态机、去身份净化输入、不可降级护栏与致命击穿改选另一案回退）；纯只读定案，落地实施交回 `$task-orchestration` 步骤 1 并保留独立 `原始需求锚点`。
+- [skills/solution-dual-planning/SKILL.md](skills/solution-dual-planning/SKILL.md)：独立显式触发 Skill（默认显式点名，高复杂度/多路线大项允许主控用 1 句提议获批加载，严禁自主启动；与 `$milestone-dual-audit` 轨道 B 严格互斥）——前置「轻量摸底 + 审题自检 1 轮打包澄清（≤5 题带默认项、硬约束与初始构想物理隔离同等举证、未决硬前提暂停出口）」冻结《设计简报》，双独立只读规划 Agent 同卷并行输出带真实锚点、可选增强单列与事前自驳的方案，主控实证核验反缝合综合并正文直出六板块单问拍板（无死问题，含板块 5 缺省从严分桶、「暂无可推荐方案」出口与「先持久化验读再清临时副本」收口），并支持可选后置单路独立红队（优先异构，含模式 ①/② 确定性状态机、去身份净化输入、不可降级护栏与致命击穿改选另一案回退）；纯只读定案，落地实施交回 `$task-orchestration` 步骤 1 并保留独立 `原始需求锚点`。
 - [skills/task-orchestration/SKILL.md](skills/task-orchestration/SKILL.md)：主控编排极简入口、模式判定、按需路由表（含步骤 0 双盲规划、步骤 6 双盲深审与复合意图互斥判别）与上下文投喂铁律。
   - [references/task-breakdown.md](skills/task-orchestration/references/task-breakdown.md)：目标三分类、默认单线串行与并行/自动选型切分范式、DAG 切片、阶段 A/B 独占锁排锁、多疑难项先只读诊断后改码、大项/子项五件套模板（含审后双基线 `B0`/`C1`）、结构化回执契约、强制先确认拆解单（含一键切换执行形态与执行前干净会话切换）、大项总装门与复合大项收尾确认门（主干合入前显式点选转入轨道 A 双盲深审与精确路径清理闸门）。
   - [references/review-and-arbitration.md](skills/task-orchestration/references/review-and-arbitration.md)：只读隔离、防锚定与 R2+ 背景包、Blocking 准入三问、防暗中降标 5 项守卫、性能回执 SHA-256 独立复算与最小静默抽验、Prompt 强制透传与 Reconcile 四级裁决。
   - [references/budget-and-recovery.md](skills/task-orchestration/references/budget-and-recovery.md)：条件读取——预算守恒口径、超时六问自查、同候选证据归属与按影响复用、恢复点五要素。
-- [skills/milestone-dual-audit/SKILL.md](skills/milestone-dual-audit/SKILL.md)：独立显式触发 Skill（仅显式点名或在复合大项收尾确认门亲手点选触发，严禁自主启动）——显式双轨硬切换（轨道 A 任务验收轨，支持仓外/非主干交付证据绑定；轨道 B 独立专题轨，严禁混跑）、双独立只读盲审、六板块正文直出拍板（含动态推荐、跨问冲突暂停、净修集为零拦截与先持久化验读再清临时副本）；纯只读审计仅定案“修什么”，新修补回 `$task-orchestration` 步骤 1，未合入候选零修订交回宿主常规交付流。
+- [skills/milestone-dual-audit/SKILL.md](skills/milestone-dual-audit/SKILL.md)：独立显式触发 Skill（仅显式点名或在复合大项收尾确认门亲手点选触发，严禁自主启动）——显式双轨硬切换（轨道 A 任务验收轨，支持仓外/非主干交付证据绑定；轨道 B 独立专题轨，严禁混跑）、双独立只读盲审、六板块正文直出拍板（含板块 5 缺省从严分桶、动态推荐、跨问冲突暂停、净修集为零拦截与先持久化验读再清临时副本）；纯只读审计仅定案“修什么”，新修补回 `$task-orchestration` 步骤 1，未合入候选零修订交回宿主常规交付流。
 - `agents/openai.yaml`：可选的 OpenAI 界面元数据，流程不依赖它。
 
 ## 安装与使用
@@ -61,7 +61,7 @@ task-orchestration/
 
 把下面这句话发给 Codex（或其他支持 GitHub Skill 安装的宿主）：
 
-> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的三个 Skill：`solution-dual-planning`、`task-orchestration` 和 `milestone-dual-audit`。三个都从标签 `v2.3.0` 安装。
+> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的三个 Skill：`solution-dual-planning`、`task-orchestration` 和 `milestone-dual-audit`。三个都从标签 `v2.3.1` 安装。
 
 如果只需要单独的双盲方案规划或双盲深度审计能力，也可以只安装 `skills/solution-dual-planning` 或 `skills/milestone-dual-audit`。
 
