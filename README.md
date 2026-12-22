@@ -1,6 +1,6 @@
 # task-orchestration
 
-当前发行：[v2.3.2](https://github.com/AresJef/task-orchestration/releases/tag/v2.3.2)。三个同仓 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
+当前发行：[v2.3.3](https://github.com/AresJef/task-orchestration/releases/tag/v2.3.3)。三个同仓 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
 
 面向多 Agent 项目主控协调者（Coordinator / Bot）的通用双盲方案规划、任务编排与双盲深审 Skill 套件。提供三个可按阶段独立或联动调用的 AI Agent Skill，覆盖完整研发闭环：开发前期无成稿、需从构想双盲生成并对比多套架构方案时走 `solution-dual-planning`（含可选后置单路独立红队验尸）；常规拆解、派工、盲审裁决与收口走主入口 `task-orchestration`；事后大项里程碑终审、定向环节深审或对既有代码库/已成稿方案做独立专题双盲体检时走 `milestone-dual-audit`。
 
@@ -19,7 +19,7 @@
 本套件仅沉淀跨项目通用的**公共基线层（Base）**；各宿主项目通过自己的 `SOUL.md`、`AGENTS.md` 或项目规则文件定义**项目特化层（Overlay）**：
 
 - **本套件（Base）负责**：双盲方案规划（审题自检单轮澄清、脏工作树/Greenfield 锚定、双路方案契约、反缝合四选一综合、可选后置单路红队验尸）、任务编排（模式判定、拆解与派单五件套、结构化回执契约、盲审防锚定、Blocking 准入三问、防暗中降标 5 项守卫、Reconcile 四级裁决、超时恢复）与显式双轨双盲深审（六板块正文直出拍板）。
-- **宿主项目规则（Overlay）负责**：具体模型分流参数（含执行、R1/R2+、双盲规划/深审及可选红队融合默认配置与显式点名替换规则）、`L1/L2` 风险资产范围、语言工具链与确定性门禁命令、仓库路径和人工审批闸门。
+- **宿主项目规则（Overlay）负责**：具体模型分流参数（含执行、可选疑难只读诊断、R1/R2+、双盲规划/深审及可选红队融合默认配置与显式点名替换规则）、`L1/L2` 风险资产范围、语言工具链与确定性门禁命令、仓库路径和人工审批闸门。
 
 这样同一套规划、编排与深审规范可被多个语言与项目共享，无需在 Skill 内硬编码模型版本或项目私有路径。
 
@@ -61,7 +61,7 @@ task-orchestration/
 
 把下面这句话发给 Codex（或其他支持 GitHub Skill 安装的宿主）：
 
-> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的三个 Skill：`solution-dual-planning`、`task-orchestration` 和 `milestone-dual-audit`。三个都从标签 `v2.3.2` 安装。
+> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的三个 Skill：`solution-dual-planning`、`task-orchestration` 和 `milestone-dual-audit`。三个都从标签 `v2.3.3` 安装。
 
 如果只需要单独的双盲方案规划或双盲深度审计能力，也可以只安装 `skills/solution-dual-planning` 或 `skills/milestone-dual-audit`。
 

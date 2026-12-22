@@ -2,6 +2,21 @@
 
 Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.version 随安装保留相同版本；执行规则以 SKILL.md 和 references 为准。
 
+## 2.3.3 — 2026-12-22
+
+### 调整内容
+
+- **补齐可选「疑难只读根因诊断」全生命周期路由并统一去宿主化、模型无关表述**：
+  - `skills/task-orchestration/SKILL.md`：更新「纯只读豁免」口径为「零仓内修改（临时探针落隔离临时目录并自清）」，纳入疑难根因诊断，明确遇归因不明的疑难或执行/返工卡点时可按需先做纯只读诊断（按模型分流可选更高推理档；同谜题获新证可续用），定案再交回常规执行档落地；
+  - `skills/task-orchestration/references/task-breakdown.md`：将高风险优先切片条款收束为事前拆解「疑难/性能收口先只读后改码（条件启用）」，覆盖多点/跨模块疑难、复杂性能退步与反常故障，常规调研与明确小项不强拆、不升档；
+  - `skills/task-orchestration/references/review-and-arbitration.md`：为返工条款补充可选逃生阀——维持 Blocking 若归因不明（如执行或返工后仍未定因），可按需先转纯只读诊断（按模型分流可选更高推理档），定因后再交回原执行端/工作树落地；
+  - `skills/task-orchestration/references/budget-and-recovery.md`：在卡点收敛动作中补充执行或返工归因不明时可按需转纯只读诊断取证的可选路径。
+- **三包版本与文档同步**：将同仓三包 `metadata.version` 统一升至 `2.3.3`（`solution-dual-planning` 与 `milestone-dual-audit` 正文不变），并同步更新 `README.md` 发行标签及 Overlay 模型分流职责说明（补充「可选疑难只读诊断」）。
+
+### 验证与边界
+
+- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+
 ## 2.3.2 — 2026-12-22
 
 ### 调整内容
