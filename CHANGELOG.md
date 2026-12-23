@@ -2,6 +2,13 @@
 
 Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.version 随安装保留相同版本；执行规则以 SKILL.md 和 references 为准。
 
+## 2.4.0 — 2026-12-23
+
+- 三包同步支持 Git 项目与非 Git 控制平面。规划冻结存量目录快照，编排与复审按候选身份核验，非 Git 落盘前检查基线漂移。
+- 明确 AI 指令与治理文档的阻塞条件，纯措辞建议不阻塞交付。保留轻量任务的前置确认，允许同阶段审批合卡。
+- 双盲深审在未安装同版编排入口时可交付定案修订移交包，零修订仍归档。
+- 将六处历史验证记录中的宿主脚本名改为通用表述。
+
 ## 2.3.3 — 2026-12-22
 
 ### 调整内容
@@ -15,7 +22,7 @@ Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.ve
 
 ### 验证与边界
 
-- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+- 本轮完成 发布前确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
 
 ## 2.3.2 — 2026-12-22
 
@@ -30,7 +37,7 @@ Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.ve
 
 ### 验证与边界
 
-- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+- 本轮完成 发布前确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
 
 ## 2.3.1 — 2026-12-17
 
@@ -45,7 +52,7 @@ Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.ve
 
 ### 验证与边界
 
-- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+- 本轮完成 发布前确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
 
 ## 2.3.0 — 2026-12-16
 
@@ -59,7 +66,7 @@ Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.ve
 
 ### 验证与边界
 
-- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）、本机 `ruby -ryaml` 严格语法解析及宿主命令词人工复核；本仓库未配置自动化 CI，不含特定项目运行实测。
+- 本轮完成 发布前确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）、本机 `ruby -ryaml` 严格语法解析及宿主命令词人工复核；本仓库未配置自动化 CI，不含特定项目运行实测。
 
 ## 2.2.1 — 2026-12-16
 
@@ -73,7 +80,7 @@ Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.ve
 
 ### 验证与边界
 
-- 本轮完成 `release_sync.py validate` 确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+- 本轮完成 发布前确定性校验（YAML/相对链接/去项目化扫描/三包版本一致性/`agents/openai.yaml` 必填键/`git diff --check`）及本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
 
 ## 2.2.0 — 2026-12-12
 
@@ -92,7 +99,7 @@ Git 标签及对应 GitHub Release 固定发行内容，SKILL.md 的 metadata.ve
 
 ### 验证与边界
 
-- 本轮完成升级后的 `release_sync.py validate` 确定性校验（覆盖包内及仓根 `README.md`/`CHANGELOG.md` 相对链接、去项目化扫描、三包 `metadata.version` 一致性、`agents/openai.yaml` 必填键及 `git diff --check` / `--cached`）、本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
+- 本轮完成升级后的 发布前确定性校验（覆盖包内及仓根 `README.md`/`CHANGELOG.md` 相对链接、去项目化扫描、三包 `metadata.version` 一致性、`agents/openai.yaml` 必填键及 `git diff --check` / `--cached`）、本机 `ruby -ryaml` 对全部 3 份 `SKILL.md` frontmatter 与 3 份 `agents/openai.yaml` 的严格语法解析；本仓库未配置自动化 CI，不含特定项目运行实测。
 
 ## 2.1.2 — 2026-12-12
 
