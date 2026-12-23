@@ -1,4 +1,4 @@
 interface:
   display_name: "Solution Dual Planning"
-  short_description: "显式触发的双盲方案规划手册（高复杂度大项可 1 句提议获批加载）：审题自检单轮澄清冻结简报、双独立只读规划、六板块正文直出对比拍板与可选后置单路独立红队（优先异构）验尸。"
-  default_prompt: "使用 $solution-dual-planning 对当前构想执行双盲方案规划：先审题自检与冻结简报，并行产出双路方案后在对话正文直出六板块对比供我拍板（可选后置独立红队验尸）。"
+  short_description: "显式双盲规划：复用讨论或有界深挖，分清底线与参考，复判简单可退出。"
+  default_prompt: "使用 $solution-dual-planning，复用已答内容，按需深挖外部边界，区分硬约束、非目标与中性参考。两条路径复判简单均推荐退出。选择双盲须配齐模型，冻结简报后双路只读规划，正文直出六板块，可选后置独立红队。"
