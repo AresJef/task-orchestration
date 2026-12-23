@@ -1,6 +1,6 @@
 # task-orchestration
 
-当前发行：[v2.4.0](https://github.com/AresJef/task-orchestration/releases/tag/v2.4.0)。三个同仓 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
+当前发行：[v2.4.1](https://github.com/AresJef/task-orchestration/releases/tag/v2.4.1)。三个同仓 Skill 使用同一发行版本，可从各自 `SKILL.md` 文件头的 `metadata.version` 读取。
 
 面向 Git 项目与非 Git 控制平面的多 Agent 主控协调者（Coordinator / Bot）的通用双盲方案规划、任务编排与双盲深审 Skill 套件。提供三个可按阶段独立或联动调用的 AI Agent Skill，覆盖完整研发闭环：开发前期无成稿、需从构想双盲生成并对比多套架构方案时走 `solution-dual-planning`（含可选后置单路独立红队验尸）；常规拆解、派工、盲审裁决与收口走主入口 `task-orchestration`；事后大项里程碑终审、定向环节深审或对既有代码库/已成稿方案做独立专题双盲体检时走 `milestone-dual-audit`。
 
@@ -63,7 +63,7 @@ task-orchestration/
 
 把下面这句话发给 Codex（或其他支持 GitHub Skill 安装的宿主）：
 
-> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的三个 Skill：`solution-dual-planning`、`task-orchestration` 和 `milestone-dual-audit`。三个都从标签 `v2.4.0` 安装。
+> 请用 `$skill-installer` 安装 [AresJef/task-orchestration](https://github.com/AresJef/task-orchestration) 中 `skills/` 下的三个 Skill：`solution-dual-planning`、`task-orchestration` 和 `milestone-dual-audit`。三个都从标签 `v2.4.1` 安装。
 
 如果只需要单独的双盲方案规划或双盲深度审计能力，也可以只安装 `skills/solution-dual-planning` 或 `skills/milestone-dual-audit`。
 
